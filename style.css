@@ -74,6 +74,8 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .88rem; line-heigh
 footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; color: var(--muted); font-size: .9rem; }
 footer p { margin: 0; }
 
+/* Menggelapkan peta dasar OpenStreetMap tanpa kunci API */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
 .leaflet-container a { color: #0a8f48; }
 
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .portrait { max-width: 280px; margin: 0 14px 14px 0; } .project { grid-template-columns: 1fr; gap: 16px; } }
