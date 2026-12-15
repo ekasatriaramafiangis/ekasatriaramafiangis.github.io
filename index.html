@@ -7,24 +7,46 @@
   <meta name="description" content="Lulusan Geofisika Universitas Gadjah Mada dengan keahlian penginderaan jauh, SIG, fotogrametri UAV, dan pemodelan geospasial.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <section class="hero">
+  <header class="nav">
+    <a class="brand" href="#top">Ekasatria Ramafian</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#about">Tentang</a>
+      <a href="#projects">Proyek</a>
+      <a href="#transport">Klien</a>
+      <a href="#more">Pengalaman</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
     <div id="map" aria-label="Peta lokasi proyek"></div>
     <div class="intro">
       <h1>Ekasatria Ramafian</h1>
       <p>Lulusan Geofisika Universitas Gadjah Mada (IPK 3,36). Saya memakai citra satelit, data drone, dan SIG untuk memetakan aktivitas gunung api, perubahan garis pantai, prospek mineral, kerusakan lahan, dan risiko transportasi.</p>
+      <p class="actions"><a class="btn primary" href="#projects">Lihat proyek</a> <a class="btn" href="#contact">Hubungi saya</a></p>
       <p class="hint">Klik penanda di peta untuk menuju proyeknya.</p>
     </div>
   </section>
 
   <main>
+    <section class="highlights" aria-label="Keahlian utama">
+      <div><h3>Penginderaan Jauh</h3><p>Landsat, Sentinel-2, indeks spektral, dan anomali termal</p></div>
+      <div><h3>Fotogrametri UAV</h3><p>Orthomosaic, DSM, dan pemetaan termal dari foto udara</p></div>
+      <div><h3>Analisis Spasial</h3><p>Skoring multikriteria, overlay, dan analisis titik rawan</p></div>
+      <div><h3>Kartografi</h3><p>Peta tematik dengan legenda, skala, dan inset</p></div>
+    </section>
+
     <section id="about">
-      <h2>Tentang saya</h2>
+      <div class="about-grid">
+        <img class="portrait" src="images/foto-profil.jpg" alt="" width="640" height="640">
+        <div>
+          <h2>Tentang saya</h2>
       <p>Bidang utama saya adalah penginderaan jauh dan eksplorasi panas bumi. Saya bekerja dengan analisis spasial multi-skala, pengolahan citra satelit, dan fotogrametri UAV, lalu memadukannya dengan pemodelan geofisika untuk menafsirkan struktur bawah permukaan.</p>
       <ul class="skills">
         <li>QGIS</li>
@@ -37,6 +59,8 @@
         <li>Fotogrametri UAV</li>
         <li>Microsoft Excel</li>
       </ul>
+        </div>
+      </div>
     </section>
 
     <section id="projects">
@@ -216,15 +240,15 @@
   </main>
 
   <footer>
-    <p>Peta dasar: &copy; kontributor OpenStreetMap</p>
+    <p>Peta dasar: &copy; kontributor OpenStreetMap, &copy; CARTO</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const map = L.map('map', { scrollWheelZoom: false }).setView([-8.1, 114.3], 6);
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; kontributor OpenStreetMap',
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; kontributor OpenStreetMap &copy; CARTO', subdomains: 'abcd',
       maxZoom: 18
     }).addTo(map);
 
@@ -238,7 +262,7 @@
 
     projects.forEach(p => {
       L.circleMarker([p.lat, p.lng], {
-        radius: 9, color: '#0f2a33', weight: 2, fillColor: '#e0a526', fillOpacity: 1
+        radius: 9, color: '#000', weight: 2, fillColor: '#0cc563', fillOpacity: 1
       }).addTo(map)
         .bindPopup(`<strong>${p.name}</strong><br><a href="#${p.id}">Lihat proyek</a>`);
     });
