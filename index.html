@@ -3,35 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portofolio GIS - Nama Anda</title>
+  <title>Ekasatria Ramafian | Portofolio Penginderaan Jauh dan SIG</title>
+  <meta name="description" content="Lulusan Geofisika Universitas Gadjah Mada dengan keahlian penginderaan jauh, SIG, fotogrametri UAV, dan pemodelan geospasial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Nama Anda</h1>
-    <p>GIS Analyst | Remote Sensing | Spatial Data</p>
-  </header>
 
-  <section>
-    <h2>Tentang Saya</h2>
-    <p>Ceritakan latar belakang, keahlian, dan software yang dikuasai (QGIS, ArcGIS, GEE, Python, PostGIS).</p>
-  </section>
-
-  <section>
-    <h2>Proyek</h2>
-    <div class="grid">
-      <article>
-        <img src="images/peta1.png" alt="Peta penggunaan lahan">
-        <h3>Pemetaan Penggunaan Lahan Malang</h3>
-        <p>Klasifikasi citra Sentinel-2 menggunakan QGIS.</p>
-        <a href="proyek/lahan.html">Lihat detail</a>
-      </article>
+  <section class="hero">
+    <div id="map" aria-label="Peta lokasi proyek"></div>
+    <div class="intro">
+      <h1>Ekasatria Ramafian</h1>
+      <p>Lulusan Geofisika Universitas Gadjah Mada (IPK 3,36). Saya memakai citra satelit, data drone, dan SIG untuk memetakan aktivitas gunung api, perubahan garis pantai, prospek mineral, kerusakan lahan, dan risiko transportasi.</p>
+      <p class="hint">Klik penanda di peta untuk menuju proyeknya.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Kontak</h2>
-    <p>Email: email@anda.com | <a href="https://linkedin.com/in/anda">LinkedIn</a></p>
-  </section>
+  <main>
+    <section id="about">
+      <h2>Tentang saya</h2>
+      <p>Bidang utama saya adalah penginderaan jauh dan eksplorasi panas bumi. Saya bekerja dengan analisis spasial multi-skala, pengolahan citra satelit, dan fotogrametri UAV, lalu memadukannya dengan pemodelan geofisika untuk menafsirkan struktur bawah permukaan.</p>
+      <ul class="skills">
+        <li>QGIS</li>
+        <li>ESA SNAP</li>
+        <li>Agisoft Metashape</li>
+        <li>DSAS</li>
+        <li>Landsat 8/9</li>
+        <li>Indeks spektral (NDVI, BSI, WET, LST)</li>
+        <li>Sentinel-2</li>
+        <li>Fotogrametri UAV</li>
+        <li>Microsoft Excel</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Proyek penginderaan jauh dan SIG</h2>
+
+      <article class="project" id="lewotobi">
+        <div class="figures">
+          <figure>
+            <img src="images/lewotobi-thermal-map.jpg" alt="Peta endapan material dan anomali termal Gunung Lewotobi Laki-Laki, 2023 sampai 2026" loading="lazy">
+            <figcaption>Peta endapan material dan anomali termal Gunung Lewotobi Laki-Laki</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Analisis anomali termal Gunung Lewotobi Laki-Laki</h3>
+          <p class="date">Skripsi, Juni 2026</p>
+          <p>Mengolah citra optik dan inframerah termal multitemporal (Landsat-8, Landsat-9, Sentinel-2) untuk mendeteksi anomali termal secara spasial dan temporal. Menghitung Suhu Permukaan Lahan (LST) untuk memantau jejak termal aktivitas gunung api, sebagai dukungan bagi peringatan dini dan mitigasi bencana.</p>
+          <p class="meta">Landsat-8/9, Sentinel-2, LST, QGIS</p>
+        </div>
+      </article>
+
+      <article class="project" id="bantul">
+        <div class="figures">
+          <figure>
+            <img src="images/bantul-dsas-map.jpg" alt="Peta perubahan garis pantai Kabupaten Bantul 2020 sampai 2025 hasil DSAS" loading="lazy">
+            <figcaption>Peta perubahan garis pantai Bantul (2020-2025), laju perubahan EPR dari DSAS</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Perubahan garis pantai Kabupaten Bantul</h3>
+          <p class="date">Magang di Balai Geospasial Pesisir dan Gumuk Pasir (BGPGP), Nov 2025 - Jan 2026</p>
+          <p>Menganalisis data penginderaan jauh multitemporal untuk mengidentifikasi pola abrasi dan akresi di pesisir Bantul. Mengekstrak garis pantai dari citra satelit, mengukur perubahannya dengan Digital Shoreline Analysis System (DSAS), dan menyusun peta dinamika garis pantai periode 2020-2025.</p>
+          <p class="meta">DSAS, ekstraksi garis pantai, pemantauan pesisir</p>
+        </div>
+      </article>
+
+      <article class="project" id="kelud">
+        <div class="figures two">
+          <figure>
+            <img src="images/kelud-orthomosaic.jpg" alt="Orthomosaic hasil drone kawah Gunung Kelud" loading="lazy">
+            <figcaption>Orthomosaic</figcaption>
+          </figure>
+          <figure>
+            <img src="images/kelud-vegetation.jpg" alt="Klasifikasi vegetasi kawasan kawah Gunung Kelud" loading="lazy">
+            <figcaption>Analisis vegetasi</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Pemetaan udara UAV Gunung Kelud</h3>
+          <p class="date">Praktikum lapangan Fisika Gunung Api, Mei 2025</p>
+          <p>Mengoperasikan drone untuk akuisisi citra udara kawasan gunung api Kelud guna pemetaan permukaan dan pemantauan morfologi. Merencanakan jalur terbang sesuai kondisi medan, ketinggian, dan keselamatan penerbangan di area gunung api, lalu memadukan data drone dengan pengukuran geofisika lapangan.</p>
+          <p class="meta">UAV, orthomosaic, analisis vegetasi, perencanaan jalur terbang</p>
+        </div>
+      </article>
+
+      <article class="project" id="mineral">
+        <div class="figures">
+          <figure>
+            <img src="images/mineral-prospect-map.jpg" alt="Peta prospek mineral dari citra multispektral, dari prospek rendah ke tinggi" loading="lazy">
+            <figcaption>Peta akhir prospek mineral (rendah ke tinggi)</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Pemetaan prospek mineral dengan penginderaan jauh</h3>
+          <p class="date">Pelatihan Geosoftware.id, Mei 2026</p>
+          <p>Mengolah citra satelit multispektral (ASTER/Landsat) dengan rasio band dan Principal Component Analysis untuk mengidentifikasi zona alterasi hidrotermal, lalu menggabungkan hasilnya menjadi peta prospektivitas mineral.</p>
+          <p class="meta">Rasio band, PCA, alterasi hidrotermal</p>
+        </div>
+      </article>
+
+      <article class="project" id="aerial">
+        <div class="figures two">
+          <figure>
+            <img src="images/aerial-dsm.jpg" alt="Model Permukaan Digital dengan elevasi 521 sampai 568 meter" loading="lazy">
+            <figcaption>Model Permukaan Digital (DSM)</figcaption>
+          </figure>
+          <figure>
+            <img src="images/aerial-urban-heat.jpg" alt="Peta suhu permukaan dari foto udara termal" loading="lazy">
+            <figcaption>Suhu permukaan (pulau panas perkotaan)</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Pengolahan foto udara RGB, multispektral, dan termal</h3>
+          <p class="date">Pelatihan Geoaccess Indonesia, April 2025</p>
+          <p>Menyusun alur kerja fotogrametri di Agisoft Metashape, mengekstrak Model Permukaan Digital (DSM), mengolah data multispektral, dan memetakan suhu permukaan dengan QGIS dan Thermal Tools.</p>
+          <p class="meta">Agisoft Metashape, DSM, QGIS, pemetaan termal</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="transport">
+      <h2>Proyek klien</h2>
+      <p class="lead">Peta-peta berikut adalah bagian dari hasil pekerjaan saya untuk klien: analisis kerusakan lahan dengan penginderaan jauh, serta pemetaan transportasi dan risiko di wilayah Daerah Istimewa Yogyakarta.</p>
+      <!-- Opsional: sebutkan nama klien atau instansi di kalimat di atas jika diizinkan. -->
+
+      <article class="project wide" id="land-damage">
+        <div class="figures two">
+          <figure>
+            <img src="images/land-damage-composites.png" alt="Dua komposit citra satelit: warna alami B4-B3-B2 dan komposit SWIR B6-B5-B4" loading="lazy">
+            <figcaption>Komposit band: (a) warna alami B4-B3-B2, (b) SWIR1-NIR-Red B6-B5-B4</figcaption>
+          </figure>
+          <figure>
+            <img src="images/land-damage-classes.png" alt="Peta tingkat kerusakan tutupan lahan lima kelas, dari sangat rendah sampai sangat tinggi" loading="lazy">
+            <figcaption>Peta tingkat kerusakan tutupan lahan (sangat rendah sampai sangat tinggi)</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Analisis tingkat kerusakan tutupan lahan dengan penginderaan jauh</h3>
+          <p class="date">Analisis citra satelit</p>
+          <p>Memetakan tingkat kerusakan tutupan lahan di sebuah kawasan pesisir dengan parameter penginderaan jauh: indeks spektral, rasio band, dan komposit band. Empat indeks dipakai untuk membaca kondisi lahan dari sisi yang berbeda: NDVI untuk kehijauan vegetasi, BSI untuk tanah terbuka, WET untuk kebasahan, dan LST untuk suhu permukaan lahan. Komposit warna alami (B4-B3-B2) dipakai untuk membaca kondisi permukaan secara visual. Komposit SWIR (SWIR1-NIR-Red, B6-B5-B4) membedakan vegetasi sehat yang tampak hijau terang, lahan terbuka yang tampak merah muda, dan perairan yang tampak biru tua. Hasil analisis dikelompokkan menjadi peta tingkat kerusakan lima kelas, dari sangat rendah sampai sangat tinggi. Kelas sangat tinggi terkonsentrasi di sekitar teluk, sedangkan sebagian besar wilayah, termasuk pulau di sebelah timur, berada pada kelas sangat rendah. Awan dan bayangannya dimasking sebelum analisis.</p>
+          <p class="meta">NDVI, BSI, WET, LST, komposit band, klasifikasi tingkat kerusakan, masking awan</p>
+        </div>
+      </article>
+
+      <article class="project wide" id="school-bus">
+        <div class="figures">
+          <figure>
+            <img src="images/school-bus-route-map.jpg" alt="Peta rencana titik henti Rute 1 angkutan sekolah di Wates dan Pengasih, Kulon Progo, dengan 16 sekolah" loading="lazy">
+            <figcaption>Peta rencana titik henti Rute 1 angkutan sekolah, skala 1:65.000</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Rute 1 angkutan sekolah dan perencanaan titik henti, Kulon Progo</h3>
+          <p class="date">Peta perencanaan spasial</p>
+          <p>Merencanakan rute angkutan sekolah beserta titik hentinya di wilayah Wates dan Pengasih, Kulon Progo. Peta menumpangsusunkan rute usulan dan tujuh titik henti rencana pada jaringan jalan nasional, kabupaten, dan provinsi, bersama lokasi 16 sekolah (SMP, SMA, SMK, dan MAN), sehingga setiap titik henti dapat diperiksa terhadap sekolah yang dilayaninya.</p>
+          <p class="meta">Desain rute, penentuan titik henti, overlay jaringan jalan, lokasi sekolah</p>
+        </div>
+      </article>
+
+      <article class="project wide" id="risk-scores">
+        <div class="figures">
+          <figure>
+            <img src="images/risk-criteria-scores-diy.jpg" alt="Lima peta koroplet skor kriteria risiko ternormalisasi untuk kabupaten dan kota di DIY" loading="lazy">
+            <figcaption>Skor kriteria risiko per kabupaten/kota di DIY (S-K1 sampai S-K5)</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Skoring kriteria risiko kabupaten/kota di DIY</h3>
+          <p class="date">Analisis multikriteria, 2026</p>
+          <p>Menilai empat kabupaten dan satu kota di DIY berdasarkan lima kriteria risiko: frekuensi pelanggaran, dampak keselamatan, kerusakan infrastruktur, kesulitan penindakan, dan kerugian negara. Tiap kriteria ditampilkan dalam peta koroplet tersendiri dengan skor berskala 0 sampai 1 yang dikelompokkan menjadi kelas rendah, sedang, dan tinggi. Kelima peta memakai ekstensi yang sama, sehingga pola spasial tiap kriteria mudah dibandingkan. Misalnya, Bantul memiliki skor tertinggi pada frekuensi pelanggaran dan kerugian negara, sedangkan Kulon Progo dan Sleman tertinggi pada kesulitan penindakan.</p>
+          <p class="meta">Skoring ternormalisasi, peta koroplet, analisis multikriteria, batas administrasi BIG</p>
+        </div>
+      </article>
+
+      <article class="project wide" id="bantul-violations">
+        <div class="figures">
+          <figure>
+            <img src="images/bantul-violations-map.jpg" alt="Peta simbol proporsional pelanggaran angkutan di lima titik operasi Kabupaten Bantul, 2022 sampai 2025" loading="lazy">
+            <figcaption>Titik operasi dan jumlah pelanggaran angkutan di Bantul, 2022-2025</figcaption>
+          </figure>
+        </div>
+        <div class="text">
+          <h3>Titik rawan pelanggaran angkutan di Kabupaten Bantul</h3>
+          <p class="date">Analisis spasial, data 2022-2025</p>
+          <p>Memetakan lokasi pelanggaran angkutan yang tercatat pada lima titik operasi penegakan di Bantul dengan simbol proporsional berdasarkan jumlah pelanggaran. Bundaran Srandakan menjadi titik paling rawan dengan 690 pelanggaran (45,2%), disusul Jl. Parangtritis depan PLN sebanyak 384 (25,1%), Imogiri 189 (12,4%), Jejeran 147 (9,6%), dan Terminal Palbapang 84 (5,5%). Sumber datanya adalah catatan operasi PPNS Dinas Perhubungan DIY tahun 2022-2025.</p>
+          <p class="meta">Simbol proporsional, pemetaan titik, analisis titik rawan, overlay jalan provinsi</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="more">
+      <h2>Pengalaman geospasial lainnya</h2>
+      <ul class="plain">
+        <li><strong>Pemetaan lapangan panas bumi, Gunung Ungaran (Juni 2025).</strong> Pemetaan geologi permukaan di 7 stasiun pengamatan, dengan analisis struktur, pengukuran suhu fluida dan pH, serta zona alterasi (kaolinit dan silika).</li>
+        <li><strong>Pemetaan sumur air, Dewan Energi Mahasiswa (2024-2025).</strong> Memetakan sebaran sumur di desa binaan untuk mendukung irigasi pertanian.</li>
+        <li><strong>Sertifikasi Pilot Drone Dasar, APDI (Maret 2026).</strong> Keselamatan terbang, hukum udara, perencanaan jalur terbang, dan manuver multirotor.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Kontak</h2>
+      <p>
+        <a href="mailto:ekasatriaramafian@gmail.com">ekasatriaramafian@gmail.com</a><br>
+        <a href="https://linkedin.com/in/ekasatria-ramafian/">LinkedIn</a> |
+        <a href="https://github.com/ekasatriaramafian">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Peta dasar: &copy; kontributor OpenStreetMap</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map', { scrollWheelZoom: false }).setView([-8.1, 114.3], 6);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; kontributor OpenStreetMap',
+      maxZoom: 18
+    }).addTo(map);
+
+    // Lokasi perkiraan tiap proyek
+    const projects = [
+      { name: 'Anomali termal Gunung Lewotobi Laki-Laki', lat: -8.54, lng: 122.77, id: 'lewotobi' },
+      { name: 'Perubahan garis pantai Bantul',            lat: -8.01, lng: 110.26, id: 'bantul' },
+      { name: 'Pemetaan UAV Gunung Kelud',                lat: -7.93, lng: 112.31, id: 'kelud' },
+      { name: 'Pemetaan prospek mineral',                 lat: -7.85, lng: 110.90, id: 'mineral' }
+    ];
+
+    projects.forEach(p => {
+      L.circleMarker([p.lat, p.lng], {
+        radius: 9, color: '#0f2a33', weight: 2, fillColor: '#e0a526', fillOpacity: 1
+      }).addTo(map)
+        .bindPopup(`<strong>${p.name}</strong><br><a href="#${p.id}">Lihat proyek</a>`);
+    });
+  </script>
 </body>
 </html>
