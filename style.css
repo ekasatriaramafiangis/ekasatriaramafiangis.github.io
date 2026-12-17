@@ -86,3 +86,8 @@ footer p { margin: 0; }
   .intro { position: relative; left: 0; bottom: 0; max-width: none; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Tautan halaman berikutnya (kecil, di akhir halaman) */
+.next { margin: 8px 0 0; text-align: right; font-size: .85rem; }
+.next a { color: var(--muted); text-decoration: none; }
+.next a:hover { color: var(--accent); }
