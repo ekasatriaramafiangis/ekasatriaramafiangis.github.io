@@ -86,11 +86,3 @@ footer p { margin: 0; }
   .intro { position: relative; left: 0; bottom: 0; max-width: none; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Halaman geofisika */
-.page-head { padding: 72px 0 8px; }
-.page-head h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
-.page-head .lead { font-size: 1.1rem; color: var(--ink); }
-.actions { margin: 1.2em 0 0; }
-
-.figures.two { align-items: start; }
